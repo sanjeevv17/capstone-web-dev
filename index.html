@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6f5">
+  <title>CGPA Calculator | B.Tech CSE</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">CSE</span><span>CGPA Calculator</span></div>
+      <div class="top-note">B.Tech CSE · Semester tracker</div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">Grade tracker</div>
+      <h1 id="page-title">Keep track of your grades.</h1>
+      <p>Enter your subjects, credits and grades. Save each semester to see your GPA and overall CGPA.</p>
+    </section>
+
+    <div class="dashboard">
+      <section class="card calculator" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="calculator-title">Add semester results</h2>
+            <p class="subheading">Enter the credits and grade for each subject.</p>
+          </div>
+        </div>
+
+        <form id="semester-form" novalidate>
+          <label class="semester-label" for="semester-name">Semester name</label>
+          <input class="semester-input" id="semester-name" name="semester" type="text" maxlength="40" placeholder="e.g. Semester 1" value="Semester 1" required>
+
+          <div class="course-header" aria-hidden="true">
+            <span>Subject</span><span>Credits</span><span>Grade</span><span></span>
+          </div>
+          <div class="course-list" id="course-list" aria-label="Subjects"></div>
+          <button class="text-button add-course" id="add-course" type="button">+ Add subject</button>
+
+          <p class="error-message" id="error-message" role="alert"></p>
+          <div class="form-footer">
+            <span class="form-hint">Saved on this device. Save again to update a semester.</span>
+            <button class="primary-button" type="submit">Save semester</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="sidebar">
+        <section class="card summary" aria-labelledby="summary-title" aria-live="polite">
+          <h3 id="summary-title">Your overall CGPA</h3>
+          <p class="subheading">Based on saved semester credits</p>
+          <div class="gpa-value" id="cgpa-value">—</div>
+          <div class="gpa-caption" id="cgpa-caption">Save a semester to get started</div>
+          <div class="summary-stats">
+            <div><span class="stat-label">Semesters</span><span class="stat-value" id="semester-count">0</span></div>
+            <div><span class="stat-label">Total credits</span><span class="stat-value" id="total-credits">0</span></div>
+          </div>
+        </section>
+
+        <section class="card history" aria-labelledby="history-heading">
+          <div class="history-title">
+            <h3 id="history-heading">Saved semesters</h3>
+            <span class="history-count" id="history-count">0</span>
+          </div>
+          <div class="history-list" id="history-list"></div>
+          <button class="clear-button" id="clear-history" type="button" hidden>Clear saved semesters</button>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="page-note">
+      <p><strong>Grade points:</strong> O = 10, A+ = 9, A = 8, B+ = 7, B = 6, C = 5, F = 0. Check your college's grading scale.</p>
+      <p>Your marks stay in this browser. They are not uploaded anywhere.</p>
+    </footer>
+  </main>
+
+  <template id="course-template">
+    <div class="course-row">
+      <input class="course-input course-name" type="text" maxlength="60" placeholder="e.g. Programming" aria-label="Subject name">
+      <input class="course-input course-credits" type="number" min="0.5" max="30" step="0.5" inputmode="decimal" placeholder="e.g. 4" aria-label="Subject credits">
+      <select class="course-select course-grade" aria-label="Grade">
+        <option value="">Select grade</option>
+        <option value="10">O (10)</option>
+        <option value="9">A+ (9)</option>
+        <option value="8">A (8)</option>
+        <option value="7">B+ (7)</option>
+        <option value="6">B (6)</option>
+        <option value="5">C (5)</option>
+        <option value="0">F (0)</option>
+      </select>
+      <button class="remove-button" type="button" aria-label="Remove subject">×</button>
+    </div>
+  </template>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
